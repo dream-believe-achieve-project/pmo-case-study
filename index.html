@@ -273,6 +273,52 @@ td:first-child{font-weight:500;color:var(--ink)}
 }
 .rule-item::before{content:'▶';color:var(--teal);font-size:11px;flex-shrink:0;margin-top:3px}
 
+/* ── NG / OK CALLOUT ── */
+.ng-ok{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-radius:14px;overflow:hidden;border:1px solid var(--border);
+  margin:24px 0 32px;
+}
+@media(max-width:560px){.ng-ok{grid-template-columns:1fr}}
+.ng-side{background:#fef2f2;border-right:1px solid #fecaca;padding:22px 24px}
+.ok-side{background:#f0fdf4;padding:22px 24px}
+@media(max-width:560px){.ng-side{border-right:none;border-bottom:1px solid #fecaca}}
+.ng-label{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.12em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ok-label{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.12em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ng-quote{
+  font-size:14.5px;color:#991b1b;line-height:1.75;
+  font-style:italic;border-left:3px solid #fca5a5;padding-left:12px;margin-bottom:8px;
+}
+.ng-note{font-size:12px;color:#b91c1c}
+.ok-quote{
+  font-size:14.5px;color:#065f46;line-height:1.75;
+  font-weight:500;border-left:3px solid #6ee7b7;padding-left:12px;
+}
+
+/* ── GLOSSARY ── */
+.glossary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+@media(max-width:580px){.glossary-grid{grid-template-columns:1fr}}
+.gls-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px 18px;
+}
+.gls-term{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:6px;
+}
+.gls-badge{
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
+  padding:2px 10px;border-radius:6px;flex-shrink:0;
+}
+.gls-name{font-size:14px;font-weight:700;color:var(--ink)}
+.gls-def{font-size:13px;color:#475569;line-height:1.65}
+.gls-section-label{
+  font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);
+  margin:28px 0 10px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.gls-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
 /* ── PHASE TIMELINE ── */
 .phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
 @media(max-width:600px){.phase-grid{grid-template-columns:1fr}}
@@ -397,6 +443,7 @@ footer p+p{margin-top:6px}
   <a href="#s8" title="今後の進め方"></a>
   <a href="#s9" title="PMO示唆"></a>
   <a href="#s10" title="まとめ"></a>
+  <a href="#glossary" title="用語解説"></a>
 </nav>
 
 <!-- HERO -->
@@ -453,6 +500,7 @@ footer p+p{margin-top:6px}
     <a class="toc-item" href="#s8"><span class="toc-num">08</span> 今後の進め方</a>
     <a class="toc-item" href="#s9"><span class="toc-num">09</span> 上級PMOとしての示唆</a>
     <a class="toc-item" href="#s10"><span class="toc-num">10</span> まとめ</a>
+    <a class="toc-item" href="#glossary"><span class="toc-num">用語</span> 用語解説</a>
   </div>
 </nav>
 
@@ -635,6 +683,18 @@ footer p+p{margin-top:6px}
     <div class="rule-item">「どう思いますか？」ではなく、選択肢・判断依頼・確認事項に変換する</div>
     <div class="rule-item">会議では、決定・宿題化・技術検討会送り・個別確認のいずれかに分類して終える</div>
     <div class="rule-item">会議後24時間以内に課題管理表へ反映する</div>
+  </div>
+
+  <div class="ng-ok">
+    <div class="ng-side">
+      <div class="ng-label">❌ よくある誤解</div>
+      <div class="ng-quote">「当日取り扱う課題をもれなく一巡させる」</div>
+      <div class="ng-note">P1〜P4を区別せず全件消化を目指すため、重要課題が時間切れで後回しになる。「全部やった」感はあっても、判断すべきことが判断されていない。</div>
+    </div>
+    <div class="ok-side">
+      <div class="ok-label">✅ 正しいアプローチ</div>
+      <div class="ok-quote">当日会議で判断すべき課題を事前に選別し、<span class="badge p1" style="font-size:11px">P1</span><span class="badge p2" style="font-size:11px;margin-left:3px">P2</span>を確実に処理する。<br><span class="badge p3" style="font-size:11px">P3</span><span class="badge p4" style="font-size:11px;margin-left:3px">P4</span>は会議外で処理し、課題管理表上で状態を管理する。</div>
+    </div>
   </div>
 
   <h3 class="sub">4.6 有識者依存の緩和</h3>
@@ -875,6 +935,89 @@ footer p+p{margin-top:6px}
   <div class="insight">
     <div class="insight-title">🎯 改善の波及効果</div>
     <p>これにより、<strong>会議時間削減だけでなく</strong>、重要課題の先送り防止、有識者依存の軽減、後工程リスクの低減、追加支援提案の具体化につながった。</p>
+  </div>
+</section>
+
+
+<div class="divider"><span>◆</span></div>
+
+<!-- ── GLOSSARY ── -->
+<section id="glossary">
+  <div class="sec-header">
+    <div class="sec-icon slate">📖</div>
+    <h2 class="sec-title"><small>Glossary</small>用語解説</h2>
+  </div>
+
+  <div class="gls-section-label">優先度分類</div>
+  <div class="glossary-grid">
+    <div class="gls-card">
+      <div class="gls-term">
+        <span class="gls-badge p1" style="background:var(--p1bg);color:var(--p1)">P1</span>
+        <span class="gls-name">最優先課題</span>
+      </div>
+      <div class="gls-def">基本設計完了・SLA・責任分界・契約・工程に重大な影響を及ぼす課題。先送りが許されない。会議では<strong>必ず当日処理</strong>する。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term">
+        <span class="gls-badge p2" style="background:var(--p2bg);color:var(--p2)">P2</span>
+        <span class="gls-name">重要課題</span>
+      </div>
+      <div class="gls-def">後続工程に影響があり、期限内に判断が必要な課題。当日処理が基本。時間不足の場合は<strong>次回会議の先頭</strong>に置く。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term">
+        <span class="gls-badge p3" style="background:var(--p3bg);color:#92400e">P3</span>
+        <span class="gls-name">通常課題</span>
+      </div>
+      <div class="gls-def">個別確認・メール・担当者間で処理可能な課題。設計品質や運用性への影響はある。会議では<strong>状況確認のみ</strong>。処理は会議外で行う。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term">
+        <span class="gls-badge p4" style="background:var(--p4bg);color:var(--p4);border:1px solid #e2e8f0">P4</span>
+        <span class="gls-name">軽微課題</span>
+      </div>
+      <div class="gls-def">軽微な確認・参考情報・後工程での判断が可能な課題。<strong>原則として会議対象外</strong>。課題管理表で状態を管理し、担当者が個別に処理する。</div>
+    </div>
+  </div>
+
+  <div class="gls-section-label">会議体</div>
+  <div class="glossary-grid">
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">📋 課題管理会議</span></div>
+      <div class="gls-def">プロジェクト全体の課題状態・期限・担当・エスカレーションを確認する主会議。P1/P2を中心に扱い、P3/P4は原則対象外とする。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">🔬 技術検討会</span></div>
+      <div class="gls-def">暗号化方式・ディスク構成・OS/ミドルウェア設定など、個別技術論点を深掘りするサブ会議。全体会議で発散しそうな技術議論を切り出す先。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">⚖️ 意思決定会議</span></div>
+      <div class="gls-def">方針・責任分界・体制・契約など、管理者・責任者レベルでの判断が必要な事項を扱う会議。現場担当者だけでは決められない課題の処理先。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">🗂️ PMO事前整理会</span></div>
+      <div class="gls-def">次回の課題管理会議に向けて、PMOが議題を分類・P1/P2を抽出・論点を整理する内部準備会議。「会議の質は事前準備で決まる」という思想に基づく。</div>
+    </div>
+  </div>
+
+  <div class="gls-section-label">主要概念</div>
+  <div class="glossary-grid">
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">記録表 → 判断表</span></div>
+      <div class="gls-def">課題管理表の役割の変化を表す。<strong>記録表</strong>は「何が起きたか」を残すもの。<strong>判断表</strong>は「誰が・何を・いつまでに判断するか」が会議前に分かる状態のもの。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">有識者依存</span></div>
+      <div class="gls-def">特定の専門家に、技術確認・背景説明・最終判断が集中している状態。その人が不在・離脱するとプロジェクトが止まるリスク。判断基準のFAQ化・判断履歴の蓄積で緩和する。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">クローズ条件</span></div>
+      <div class="gls-def">「この課題が解決した」と判断できる具体的な条件。例：「○○部門の承認メールを受領」「設計書の○○章が更新された」など。定義がないと課題が曖昧なまま残り続ける。</div>
+    </div>
+    <div class="gls-card">
+      <div class="gls-term"><span class="gls-name">判断履歴・ナレッジ</span></div>
+      <div class="gls-def">会議での決定内容・判断理由・背景情報を蓄積したもの。有識者が毎回説明している内容を記録することで属人化を防ぎ、後工程での確認コストを下げる。</div>
+    </div>
   </div>
 </section>
 
